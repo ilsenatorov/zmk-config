@@ -56,7 +56,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
                                                                                                           KC_AUDIO_VOL_DOWN, KC_AUDIO_VOL_UP,  KC_PSCR,        LSFT(KC_PSCR),
                                                                                                                              KC_AUDIO_MUTE,    KC_CAPS,
-                                                                 LT(_SYM, KC_SPACE), MT(MOD_LCTL, KC_TAB), KC_ENTER,                           MT(MOD_RSFT, KC_DELETE), KC_BSPC,   LT(_NUM, KC_TAB)
+                                                                 LT(_SYM, KC_SPACE), MT(MOD_LCTL, KC_TAB), KC_ENTER,                           KC_BSPC,        LT(_NUM, KC_TAB), MT(MOD_RSFT, KC_DELETE)
     ),
 
     // Gaming layer — deliberately left exactly as exported. No home-row
