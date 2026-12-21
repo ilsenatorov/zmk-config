@@ -129,8 +129,8 @@ layers:
   - BRI UP
   - OUT TOG
   - BT CLR
-  - BT PRV
-  - BT NXT
+  - ''
+  - ''
   - '&ind_bat'
   - Sft+PSCRN
   - {t: ▽, type: trans}
