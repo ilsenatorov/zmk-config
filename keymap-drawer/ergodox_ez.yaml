@@ -74,9 +74,9 @@ layers:
   - LT( SYM,SPACE)
   - {t: TAB, h: MOD_LCTL}
   - ENTER
-  - DELETE
   - BSPC
-  - RIGHT SHIFT
+  - LT( NUM,TAB)
+  - {t: DELETE, h: MOD_RSFT}
   GAME:
   - {t: ▽, type: trans}
   - '1'
