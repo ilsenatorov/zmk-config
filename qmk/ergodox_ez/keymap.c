@@ -19,7 +19,7 @@ enum layers {
     _BASE = 0,
     _GAME,   // TG(_GAME) on the right home-row outer key
     _SYM,    // held via the left thumb's LT(_SYM, KC_SPC)
-    _NUM,    // TG(_NUM), also held via LT(_NUM, KC_N)
+    _NUM,    // TG(_NUM), also held via LT(_NUM, KC_N) or the right thumb's LT(_NUM, KC_TAB)
     _MOUSE,  // TG(_MOUSE)
 };
 
@@ -56,11 +56,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
                                                                                                           KC_AUDIO_VOL_DOWN, KC_AUDIO_VOL_UP,  KC_PSCR,        LSFT(KC_PSCR),
                                                                                                                              KC_AUDIO_MUTE,    KC_CAPS,
-                                                                 LT(_SYM, KC_SPACE), MT(MOD_LCTL, KC_TAB), KC_ENTER,                           KC_DELETE,      KC_BSPC,            KC_RIGHT_SHIFT
+                                                                 LT(_SYM, KC_SPACE), MT(MOD_LCTL, KC_TAB), KC_ENTER,                           MT(MOD_RSFT, KC_DELETE), KC_BSPC,   LT(_NUM, KC_TAB)
     ),
 
     // Gaming layer — deliberately left exactly as exported. No home-row
-    // mods; combos are gated off it in combo_should_trigger().
+    // mods; combos are gated off it in combo_should_trigger(). The right
+    // thumbs inherit BASE's NUM/Tab and Shift/Del on purpose: games use the left Tab.
     [_GAME] = LAYOUT_ergodox_pretty(
         KC_TRANSPARENT, KC_1,           KC_2,           KC_3,           KC_4,           KC_5,           KC_6,                                   KC_5,           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_TRANSPARENT,
         KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                         KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,
@@ -148,6 +149,8 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case LT(_SYM, KC_SPACE):
         case MT(MOD_LCTL, KC_TAB):
+        case LT(_NUM, KC_TAB):
+        case MT(MOD_RSFT, KC_DELETE):
             return false;
     }
     if (keycode >= NUMF(KC_1) && keycode <= NUMF(KC_0)) {
